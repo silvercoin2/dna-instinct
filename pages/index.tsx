@@ -1,1 +1,3 @@
-export { default } from "./Home";
+import { Home } from "../components";
+
+export default Home;
