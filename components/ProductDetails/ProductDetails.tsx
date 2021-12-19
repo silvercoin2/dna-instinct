@@ -7,7 +7,7 @@ import { addItemToCart } from "../../hooks/useCart";
 import { QueryKeys } from "../../hooks/queryKeys";
 import * as tracking from "../../config/tracking";
 import LatestProducts from "../Home/LatestProducts";
-import PolProductList from "../POLProductList";
+import PolProductList from "../PolProductList";
 import { useMediaQuery } from "react-responsive";
 import homeData from "../Home/home.json";
 import {
@@ -51,7 +51,9 @@ export const ProductDetails = () => {
   const polProductList = isMobile ? null : (
     <PolProductList data={homeData.hotDigs} title={"HOTDIGS"} />
   );
-  const latestProducts = isMobile ? null : <LatestProducts data={homeData.latestProducts} />;
+  const latestProducts = isMobile ? null : (
+    <LatestProducts data={homeData.latestProducts} title="" />
+  );
 
   React.useEffect(() => {
     if (isSuccess) {
