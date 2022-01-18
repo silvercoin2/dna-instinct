@@ -4,6 +4,10 @@ import { pxPC } from "../../utils";
 import { XlargeTitle, ProductTitle, DescText, PriceText } from "../../styles/BaseStyles";
 export const Container = styled.div`
   margin-top: ${pxPC(30)};
+
+  & div div:first-of-type {
+    margin: 0 0 0 10px;
+  }
 `;
 export const Title = styled(XlargeTitle)`
   margin-bottom: ${pxPC(26)};
