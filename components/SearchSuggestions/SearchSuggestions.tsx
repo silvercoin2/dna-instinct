@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useQuery } from "react-query";
+import { LoadingIcon } from "..";
 import { useProducts } from "../../hooks/useProducts";
-import { StyledAutoComplete } from "./AutoComplete.styles";
+import { StyledSearchSuggestions } from "./SearchSuggestions.styles";
 import Suggestion from "./Suggestion";
-import { AutoCompleteProps } from "./types";
+import { SearchSuggestionsProps } from "./types";
 
-const AutoComplete = ({
+const SearchSuggestions = ({
   id,
   labelId,
   isVisible,
@@ -13,15 +14,20 @@ const AutoComplete = ({
   toggleVisibility,
   onSelect,
   query
-}: AutoCompleteProps) => {
+}: SearchSuggestionsProps) => {
   const {
     error,
     status,
     data,
     isLoading,
     isSuccess
-  }: { error: any; status: any; data: any; isLoading: boolean; isSuccess: boolean } =
-    useProducts(1);
+  }: {
+    error: any;
+    status: any;
+    data: any;
+    isLoading: boolean;
+    isSuccess: boolean;
+  } = useProducts(1);
   const [page, setPage] = useState(1);
   const [suggestions, setSuggestions] = useState([]);
   // const [error, setError] = useState('');
@@ -29,25 +35,32 @@ const AutoComplete = ({
   useEffect(() => {
     // getSearchData();
     // data ? console.log("stuff: ", data) : null;
-    // console.log("suggestions: ", suggestions, "data: ", data);
-  }, []);
+    console.log("suggestions: ", suggestions);
+  }, [suggestions]);
+
+  if (!isVisible) return null;
 
   if (isLoading) {
-    setIsSearchLoading();
-    return null;
+    setIsSearchLoading(true);
+    return (
+      <StyledSearchSuggestions role="listbox" aria-labelledby={labelId} id={id}>
+        <LoadingIcon className="bts bt-spinner bt-pulse" />
+      </StyledSearchSuggestions>
+    );
   }
 
   if (error) {
     return (
-      <StyledAutoComplete role="listbox" aria-labelledby={labelId} id={id}>
-        <h1>Error {status}</h1>
-      </StyledAutoComplete>
+      <StyledSearchSuggestions role="listbox" aria-labelledby={labelId} id={id}>
+        <p>Error {status}</p>
+      </StyledSearchSuggestions>
     );
   }
 
-  setIsSearchLoading();
+  if (!data || data.data.length === 0) return null;
+
   return (
-    <StyledAutoComplete role="listbox" aria-labelledby={labelId} id={id}>
+    <StyledSearchSuggestions role="listbox" aria-labelledby={labelId} id={id}>
       {isVisible &&
         data?.data?.map((item: any, index: any) => {
           return (
@@ -60,8 +73,8 @@ const AutoComplete = ({
             />
           );
         })}
-    </StyledAutoComplete>
+    </StyledSearchSuggestions>
   );
 };
 
-export default AutoComplete;
+export default SearchSuggestions;
